@@ -2,10 +2,20 @@ const path = require('path');
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const session = require('express-session');
+const MongoStore = require('connect-mongo').default;
+const mongoose = require('mongoose');
 const routes = require('./routes/index');
 
 const app = express();
 const sessionSecret = process.env.SESSION_SECRET || 'gpu-lab-development-secret-change-before-deploy';
+const mongoUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/tc2024';
+const sessionStore = mongoose.connection.readyState === 1
+  ? MongoStore.create({ mongoUrl, collectionName: 'sessions', ttl: 24 * 60 * 60 })
+  : undefined;
+
+if (process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET) {
+  throw new Error('SESSION_SECRET must be configured in production.');
+}
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -16,6 +26,7 @@ app.use(express.json({ limit: '32kb' }));
 app.use(session({
   name: 'gpu.sid',
   secret: sessionSecret,
+  store: sessionStore,
   resave: false,
   saveUninitialized: false,
   cookie: {
