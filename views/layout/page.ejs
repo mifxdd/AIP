@@ -13,9 +13,9 @@
     <div class="header-inner">
       <a class="brand" href="/" aria-label="GPU LAB — главная"><span class="brand-mark">G</span><span>GPU<span class="brand-light">LAB</span></span></a>
       <nav class="main-nav" aria-label="Основная навигация">
-        <a href="/" class="nav-link">Обзор</a>
-        <a href="/catalog" class="nav-link">Каталог</a>
-        <a href="/compare" class="nav-link">Сравнение</a>
+        <% nav.forEach(function(item) { %>
+          <a href="<%= item.href %>" class="nav-link"><%= item.label %></a>
+        <% }); %>
       </nav>
     </div>
   </header>

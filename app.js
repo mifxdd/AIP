@@ -4,6 +4,7 @@ const expressLayouts = require('express-ejs-layouts');
 const session = require('express-session');
 const MongoStore = require('connect-mongo').default;
 const mongoose = require('mongoose');
+const createMenu = require('./middlewares/createMenu');
 const routes = require('./routes/index');
 
 const app = express();
@@ -45,6 +46,7 @@ app.use((req, res, next) => {
   res.locals.counter = req.session.counter;
   next();
 });
+app.use(createMenu);
 app.use('/', routes);
 
 module.exports = app;
