@@ -1,4 +1,5 @@
 const express = require('express');
+const checkAuth = require('../middlewares/checkAuth');
 const { getCards, getCardBySlug } = require('../services/catalog');
 
 const router = express.Router();
@@ -28,7 +29,7 @@ router.get('/catalog', async (req, res, next) => {
   }
 });
 
-router.get('/cards/:slug', async (req, res, next) => {
+router.get('/cards/:slug', checkAuth, async (req, res, next) => {
   try {
     const card = await getCardBySlug(req.params.slug);
     if (!card) return res.status(404).render('error', { title: 'Видеокарта не найдена', message: 'Такой модели нет в каталоге.' });
@@ -38,7 +39,7 @@ router.get('/cards/:slug', async (req, res, next) => {
   }
 });
 
-router.get('/compare', async (req, res, next) => {
+router.get('/compare', checkAuth, async (req, res, next) => {
   try {
     const cards = await getCards();
     res.render('compare', { title: 'Сравнение видеокарт', cards });
