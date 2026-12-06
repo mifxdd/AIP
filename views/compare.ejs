@@ -1,0 +1,20 @@
+<section class="page-intro">
+  <p class="eyebrow"><span class="pulse-dot"></span> БЫСТРОЕ СРАВНЕНИЕ</p>
+  <h1>Цифры <span>говорят.</span></h1>
+  <p>Сопоставьте видеокарты по ключевым параметрам и выберите подходящую для вашей системы.</p>
+</section>
+<div class="compare-wrap">
+  <table class="compare-table">
+    <thead><tr><th>Модель</th><% cards.forEach(function(card) { %><th><span class="compare-brand"><%= card.brand %></span><strong><%= card.name %></strong></th><% }); %></tr></thead>
+    <tbody>
+      <tr><th>Цена от</th><% cards.forEach(function(card) { %><td class="compare-price"><%= formatPrice(card.price) %> ₽</td><% }); %></tr>
+      <tr><th>Видеопамять</th><% cards.forEach(function(card) { %><td><%= card.memory %> ГБ <%= card.memoryType %></td><% }); %></tr>
+      <tr><th>Шина памяти</th><% cards.forEach(function(card) { %><td><%= card.memoryBus %> бит</td><% }); %></tr>
+      <tr><th>Boost-частота</th><% cards.forEach(function(card) { %><td><%= formatNumber(card.boostClock) %> МГц</td><% }); %></tr>
+      <tr><th>Энергопотребление</th><% cards.forEach(function(card) { %><td><%= card.power %> Вт</td><% }); %></tr>
+      <tr><th>Интерфейс</th><% cards.forEach(function(card) { %><td><%= card.interface %></td><% }); %></tr>
+      <tr><th>Подробнее</th><% cards.forEach(function(card) { %><td><a class="text-link" href="/cards/<%= card.slug %>">Характеристики ↗</a></td><% }); %></tr>
+    </tbody>
+  </table>
+</div>
+<p class="compare-note">Характеристики приведены для ознакомления. Фактические частоты и энергопотребление зависят от модели конкретного производителя.</p>

@@ -1,0 +1,44 @@
+<section class="page-intro">
+  <p class="eyebrow"><span class="pulse-dot"></span> БАЗА ВИДЕОКАРТ</p>
+  <h1>Каталог <span>GPU</span></h1>
+  <p>Собрали ключевые характеристики в одном месте. Фильтруйте, изучайте и выбирайте под свой сценарий.</p>
+</section>
+<section class="catalog-toolbar">
+  <form class="filter-form" action="/catalog" method="get">
+    <div class="filter-field">
+      <label class="field-label" for="brand">Производитель</label>
+      <select id="brand" name="brand">
+        <option value="all" <%= brand === 'all' ? 'selected' : '' %>>Все бренды</option>
+        <option value="NVIDIA" <%= brand === 'NVIDIA' ? 'selected' : '' %>>NVIDIA</option>
+        <option value="AMD" <%= brand === 'AMD' ? 'selected' : '' %>>AMD</option>
+      </select>
+    </div>
+    <div class="filter-field search-field">
+      <label class="field-label" for="q">Поиск модели</label>
+      <input id="q" name="q" type="search" value="<%= search %>" placeholder="Например, RTX 5070">
+    </div>
+    <button class="button button-primary" type="submit">Применить фильтры</button>
+  </form>
+  <p class="results-count">Найдено моделей: <strong><%= cards.length %></strong></p>
+</section>
+<% if (cards.length) { %>
+  <div class="gpu-grid catalog-grid">
+    <% cards.forEach(function(card, index) { %>
+      <article class="gpu-card accent-<%= card.accent %>">
+        <a class="gpu-card-image" href="/cards/<%= card.slug %>" aria-label="Подробнее: <%= card.name %>">
+          <span class="gpu-badge"><%= card.tag %></span><span class="gpu-number">0<%= index + 1 %></span>
+          <img src="<%= card.image %>" alt="Иллюстрация <%= card.name %>" loading="lazy">
+        </a>
+        <div class="gpu-card-body">
+          <p class="card-brand"><%= card.brand %> <span>·</span> <%= card.series %></p>
+          <h2><a href="/cards/<%= card.slug %>"><%= card.name %></a></h2>
+          <p class="card-description"><%= card.description %></p>
+          <div class="spec-pills"><span><%= card.memory %> ГБ <%= card.memoryType %></span><span><%= card.memoryBus %> бит</span></div>
+          <div class="gpu-card-bottom"><span class="price-label">от <strong><%= formatPrice(card.price) %> ₽</strong></span><a class="round-link" href="/cards/<%= card.slug %>" aria-label="Открыть <%= card.name %>">↗</a></div>
+        </div>
+      </article>
+    <% }); %>
+  </div>
+<% } else { %>
+  <div class="empty-state"><span>⌕</span><h2>Ничего не найдено</h2><p>Попробуйте изменить запрос или выбрать другого производителя.</p><a class="text-link" href="/catalog">Сбросить фильтры <span>↗</span></a></div>
+<% } %>

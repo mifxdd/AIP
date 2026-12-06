@@ -1,49 +1,45 @@
 const express = require('express');
+const { getCards, getCardBySlug } = require('../services/catalog');
+
 const router = express.Router();
 
-function buildNavigation() {
-  return [
-    { href: '/', label: 'Главная' },
-    { href: '/korzhik', label: 'Коржик' },
-    { href: '/karamelka', label: 'Карамелька' },
-    { href: '/kompot', label: 'Компот' }
-  ];
-}
-
-router.get('/', function(req, res) {
-  res.render('index', {
-    title: 'Видеокарта',
-    pageTitle: 'Видеокарта',
-    intro: 'Учебный сайт о видеокартах',
-    navigation: buildNavigation()
-  });
+router.get('/', async (req, res, next) => {
+  try {
+    const cards = await getCards();
+    res.render('index', { title: 'Видеокарты нового поколения', cards: cards.slice(0, 3) });
+  } catch (error) {
+    next(error);
+  }
 });
 
-router.get('/korzhik', function(req, res) {
-  res.render('cat', {
-    title: 'Коржик',
-    picture: '/images/korzhik.svg',
-    description: 'Средний котёнок в семье. Очень любит футбол, бегает, прыгает и весело исследует новые возможности.',
-    navigation: buildNavigation()
-  });
+router.get('/catalog', async (req, res, next) => {
+  try {
+    const brand = ['NVIDIA', 'AMD', 'all'].includes(req.query.brand) ? req.query.brand : 'all';
+    const search = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 80) : '';
+    const cards = await getCards({ brand, search });
+    res.render('catalog', { title: 'Каталог видеокарт', cards, brand, search });
+  } catch (error) {
+    next(error);
+  }
 });
 
-router.get('/karamelka', function(req, res) {
-  res.render('cat', {
-    title: 'Карамелька',
-    picture: '/images/karamelka.svg',
-    description: 'Самый младший член семьи. Уверенно ищет решения и любит яркие, красивые вещи.',
-    navigation: buildNavigation()
-  });
+router.get('/cards/:slug', async (req, res, next) => {
+  try {
+    const card = await getCardBySlug(req.params.slug);
+    if (!card) return res.status(404).render('error', { title: 'Видеокарта не найдена', message: 'Такой модели нет в каталоге.' });
+    res.render('card', { title: card.name, card });
+  } catch (error) {
+    next(error);
+  }
 });
 
-router.get('/kompot', function(req, res) {
-  res.render('cat', {
-    title: 'Компот',
-    picture: '/images/kompot.svg',
-    description: 'Старший котёнок в семье. Любит логику, энциклопедии и спокойные, надёжные решения.',
-    navigation: buildNavigation()
-  });
+router.get('/compare', async (req, res, next) => {
+  try {
+    const cards = await getCards();
+    res.render('compare', { title: 'Сравнение видеокарт', cards });
+  } catch (error) {
+    next(error);
+  }
 });
 
 module.exports = router;
