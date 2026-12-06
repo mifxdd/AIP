@@ -52,5 +52,13 @@ app.use(createMenu);
 app.use(createUser);
 app.use('/', authRoutes);
 app.use('/', routes);
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  console.error('Request failed:', error.message);
+  const message = process.env.NODE_ENV === 'production'
+    ? 'Не удалось обработать запрос. Попробуйте позже.'
+    : 'Произошла внутренняя ошибка. Проверьте подключение к базе данных и повторите запрос.';
+  return res.status(500).render('error', { title: 'Ошибка сервера', message });
+});
 
 module.exports = app;

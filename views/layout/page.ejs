@@ -13,12 +13,12 @@
     <div class="header-inner">
       <a class="brand" href="/" aria-label="GPU LAB — главная"><span class="brand-mark">G</span><span>GPU<span class="brand-light">LAB</span></span></a>
       <nav class="main-nav" aria-label="Основная навигация">
-        <% nav.forEach(function(item) { %>
+        <% if (typeof nav !== 'undefined' && nav) { nav.forEach(function(item) { %>
           <a href="<%= item.href %>" class="nav-link"><%= item.label %></a>
-        <% }); %>
+        <% }); } %>
       </nav>
       <div class="header-actions">
-        <% if (user) { %>
+        <% if (typeof user !== 'undefined' && user) { %>
           <span class="user-greeting">Привет, <%= user.username %></span>
         <% } else { %>
           <a class="button button-primary button-small" href="/logreg">Войти</a>
