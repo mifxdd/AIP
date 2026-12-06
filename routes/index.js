@@ -1,5 +1,5 @@
 const express = require('express');
-const { data } = require('../data');
+const { getCardBySlug } = require('../services/catalog');
 const router = express.Router();
 
 function buildNavigation() {
@@ -20,13 +20,17 @@ router.get('/', function(req, res) {
   });
 });
 
-router.get('/cards/:slug', function(req, res) {
-  const card = data.find((item) => item.slug === req.params.slug);
-  if (!card) {
-    return res.status(404).send('Видеокарта не найдена');
-  }
+router.get('/cards/:slug', async function(req, res, next) {
+  try {
+    const card = await getCardBySlug(req.params.slug);
+    if (!card) {
+      return res.status(404).send('Видеокарта не найдена');
+    }
 
-  res.render('card', { title: card.name, card, navigation: buildNavigation() });
+    res.render('card', { title: card.name, card, navigation: buildNavigation() });
+  } catch (error) {
+    next(error);
+  }
 });
 
 router.get('/korzhik', function(req, res) {
