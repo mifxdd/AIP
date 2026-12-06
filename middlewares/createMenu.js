@@ -1,8 +1,7 @@
 const menuItems = [
   { href: '/', label: 'Обзор' },
   { href: '/catalog', label: 'Каталог' },
-  { href: '/compare', label: 'Сравнение' },
-  { href: '/logreg', label: 'Войти' }
+  { href: '/compare', label: 'Сравнение' }
 ];
 
 module.exports = function createMenu(req, res, next) {

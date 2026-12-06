@@ -17,6 +17,13 @@
           <a href="<%= item.href %>" class="nav-link"><%= item.label %></a>
         <% }); %>
       </nav>
+      <div class="header-actions">
+        <% if (user) { %>
+          <span class="user-greeting">Привет, <%= user.username %></span>
+        <% } else { %>
+          <a class="button button-primary button-small" href="/logreg">Войти</a>
+        <% } %>
+      </div>
     </div>
   </header>
   <main class="page-shell">

@@ -8,6 +8,11 @@
       <a class="button button-quiet" href="/compare">Сравнить модели</a>
     </div>
     <div class="hero-microcopy"><span class="micro-icon">✳</span> Независимый учебный гид по миру GPU</div>
+    <% if (user) { %>
+      <p class="hero-microcopy">Привет, <strong><%= user.username %></strong> — доступ к каталогу открыт.</p>
+    <% } else { %>
+      <p class="hero-microcopy">Войдите в аккаунт, чтобы открыть закрытые страницы сайта.</p>
+    <% } %>
     <p class="visit-counter" aria-live="polite">Посещений в этой сессии: <strong><%= counter %></strong></p>
   </div>
   <div class="hero-visual" aria-label="Иллюстрация видеокарты GeForce RTX 5090">
