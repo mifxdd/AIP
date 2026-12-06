@@ -16,6 +16,9 @@
     <% if (error) { %>
       <div class="form-alert" role="alert"><%= error %></div>
     <% } %>
+    <% if (notice) { %>
+      <div class="notice notice-success" role="status"><%= notice %></div>
+    <% } %>
     <form class="auth-form" action="/logreg" method="post">
       <label for="username">Имя пользователя</label>
       <input id="username" name="username" type="text" value="<%= username || '' %>" placeholder="Например, gpu_fan" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_А-Яа-яЁё-]+" required>
