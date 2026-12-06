@@ -22,9 +22,9 @@
     <form class="auth-form" action="/logreg" method="post">
       <input type="hidden" name="next" value="<%= next || '/' %>">
       <label for="username">Имя пользователя</label>
-      <input id="username" name="username" type="text" value="<%= username || '' %>" placeholder="Например, gpu_fan" autocomplete="username" minlength="3" maxlength="32" required <%= error ? 'aria-invalid="true" aria-describedby="auth-error"' : '' %>>
+      <input id="username" name="username" type="text" value="<%= username || '' %>" placeholder="Например, gpu_fan" autocomplete="username" minlength="3" maxlength="32" required<% if (error) { %> aria-invalid="true" aria-describedby="auth-error"<% } %>>
       <label for="password">Пароль <span class="label-hint">не менее 8 символов</span></label>
-      <input id="password" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" minlength="8" required <%= error ? 'aria-invalid="true" aria-describedby="auth-error"' : '' %>>
+      <input id="password" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" minlength="8" required<% if (error) { %> aria-invalid="true" aria-describedby="auth-error"<% } %>>
       <button class="button button-primary button-wide" type="submit">Продолжить <span aria-hidden="true">↗</span></button>
     </form>
     <p class="auth-switch">Пароль хранится только в виде стойкого хеша.</p>

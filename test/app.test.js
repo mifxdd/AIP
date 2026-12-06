@@ -36,7 +36,7 @@ test('guest can see the catalog but protected GPU detail and comparison redirect
   assert.equal(catalog.status, 200);
   assert.match(await catalog.text(), /Каталог видеокарт/);
 
-  for (const path of ['/cards/rtx-5090', '/compare']) {
+  for (const path of ['/cards/geforce-rtx-5090', '/compare']) {
     const response = await fetch(`${baseUrl}${path}`, { redirect: 'manual' });
     assert.equal(response.status, 303);
     assert.match(response.headers.get('location'), /^\/logreg\?next=/);
@@ -44,9 +44,9 @@ test('guest can see the catalog but protected GPU detail and comparison redirect
 });
 
 test('login form keeps only safe local return paths', async () => {
-  const local = await fetch(`${baseUrl}/logreg?next=%2Fcards%2Frtx-5090`);
+  const local = await fetch(`${baseUrl}/logreg?next=%2Fcards%2Fgeforce-rtx-5090`);
   assert.equal(local.status, 200);
-  assert.match(await local.text(), /\/cards\/rtx-5090/);
+  assert.match(await local.text(), /\/cards\/geforce-rtx-5090/);
 
   const external = await fetch(`${baseUrl}/logreg?next=https%3A%2F%2Fevil.example`);
   assert.equal(external.status, 200);
@@ -63,6 +63,58 @@ test('invalid form data returns a validation message without echoing the passwor
   assert.equal(response.status, 400);
   assert.match(html, /Имя должно содержать/);
   assert.doesNotMatch(html, /short-secret/);
+});
+
+test('registration, login, protected page access and logout work end-to-end', async () => {
+  const originalFindOne = User.findOne;
+  const originalFindById = User.findById;
+  const originalSave = User.prototype.save;
+  const testUsers = new Map();
+
+  User.findOne = (query) => ({ select: async () => testUsers.get(query.username) || null });
+  User.findById = (id) => ({
+    select: async () => [...testUsers.values()].find((user) => user._id.toString() === String(id)) || null
+  });
+  User.prototype.save = async function saveInMemory() {
+    testUsers.set(this.username, this);
+    return this;
+  };
+
+  try {
+    const form = new URLSearchParams({ username: 'gpu_test_user', password: 'strong-test-password', next: '/cards/geforce-rtx-5090' });
+    const registration = await fetch(`${baseUrl}/logreg`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: form,
+      redirect: 'manual'
+    });
+    assert.equal(registration.status, 302);
+    assert.equal(registration.headers.get('location'), '/cards/geforce-rtx-5090');
+    const sessionCookie = registration.headers.getSetCookie().find((cookie) => cookie.startsWith('gpu.sid='));
+    assert.ok(sessionCookie, 'authenticated session cookie is issued');
+    const cookie = sessionCookie.split(';')[0];
+
+    const detail = await fetch(`${baseUrl}/cards/geforce-rtx-5090`, { headers: { cookie } });
+    assert.equal(detail.status, 200);
+    assert.match(await detail.text(), /RTX 5090/);
+
+    const wrongPassword = await fetch(`${baseUrl}/logreg`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', cookie },
+      body: new URLSearchParams({ username: 'gpu_test_user', password: 'wrong-password' })
+    });
+    assert.equal(wrongPassword.status, 401);
+    assert.match(await wrongPassword.text(), /Неверное имя пользователя или пароль/);
+
+    const logout = await fetch(`${baseUrl}/logout`, { method: 'POST', headers: { cookie }, redirect: 'manual' });
+    assert.equal(logout.status, 302);
+    const guest = await fetch(`${baseUrl}/cards/geforce-rtx-5090`, { headers: { cookie }, redirect: 'manual' });
+    assert.equal(guest.status, 303);
+  } finally {
+    User.findOne = originalFindOne;
+    User.findById = originalFindById;
+    User.prototype.save = originalSave;
+  }
 });
 
 test('User stores a salted scrypt hash and verifies passwords safely', async () => {
