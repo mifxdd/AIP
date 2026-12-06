@@ -66,4 +66,18 @@ router.post('/logreg', async (req, res, next) => {
   }
 });
 
+router.post('/logout', (req, res, next) => {
+  if (!req.session) return res.redirect('/');
+  req.session.destroy((error) => {
+    if (error) return next(error);
+    res.clearCookie('gpu.sid', {
+      path: '/',
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production'
+    });
+    return res.redirect('/');
+  });
+});
+
 module.exports = router;
