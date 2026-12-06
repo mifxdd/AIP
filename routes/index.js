@@ -1,4 +1,5 @@
 const express = require('express');
+const { data } = require('../data');
 const router = express.Router();
 
 function buildNavigation() {
@@ -17,6 +18,15 @@ router.get('/', function(req, res) {
     intro: 'Учебный сайт о видеокартах',
     navigation: buildNavigation()
   });
+});
+
+router.get('/cards/:slug', function(req, res) {
+  const card = data.find((item) => item.slug === req.params.slug);
+  if (!card) {
+    return res.status(404).send('Видеокарта не найдена');
+  }
+
+  res.render('card', { title: card.name, card, navigation: buildNavigation() });
 });
 
 router.get('/korzhik', function(req, res) {

@@ -1,0 +1,16 @@
+<section class="gpu-card-detail">
+  <p><a href="/">Главная</a> / Характеристики</p>
+  <p><%= card.brand %> · <%= card.series %></p>
+  <h1><%= card.name %></h1>
+  <p><%= card.description %></p>
+  <p><strong>Цена от:</strong> <%= card.price.toLocaleString('ru-RU') %> ₽</p>
+  <h2>Характеристики</h2>
+  <dl>
+    <dt>Видеопамять</dt><dd><%= card.memory %> ГБ <%= card.memoryType %></dd>
+    <dt>Шина памяти</dt><dd><%= card.memoryBus %> бит</dd>
+    <dt>Boost-частота</dt><dd><%= card.boostClock %> МГц</dd>
+    <dt>Энергопотребление</dt><dd><%= card.power %> Вт</dd>
+    <dt>Интерфейс</dt><dd><%= card.interface %></dd>
+  </dl>
+  <p><a href="/">← На главную</a></p>
+</section>
