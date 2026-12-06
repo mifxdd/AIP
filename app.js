@@ -40,6 +40,11 @@ app.locals.siteName = 'Видеокарта';
 app.locals.formatPrice = (value) => Number(value).toLocaleString('ru-RU');
 app.locals.formatNumber = (value) => Number(value).toLocaleString('ru-RU');
 app.use(express.static(path.join(__dirname, 'public')));
+app.use((req, res, next) => {
+  req.session.counter = (Number(req.session.counter) || 0) + 1;
+  res.locals.counter = req.session.counter;
+  next();
+});
 app.use('/', routes);
 
 module.exports = app;
