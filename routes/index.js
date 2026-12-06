@@ -6,6 +6,11 @@ const router = express.Router();
 router.get('/', async (req, res, next) => {
   try {
     const cards = await getCards();
+    res.cookie('gpuGreeting', 'Добро пожаловать!', {
+      maxAge: 60 * 60 * 1000,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production'
+    });
     res.render('index', { title: 'Видеокарты нового поколения', cards: cards.slice(0, 3) });
   } catch (error) {
     next(error);
