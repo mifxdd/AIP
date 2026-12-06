@@ -5,6 +5,7 @@ const session = require('express-session');
 const MongoStore = require('connect-mongo').default;
 const mongoose = require('mongoose');
 const createMenu = require('./middlewares/createMenu');
+const authRoutes = require('./routes/auth');
 const routes = require('./routes/index');
 
 const app = express();
@@ -47,6 +48,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(createMenu);
+app.use('/', authRoutes);
 app.use('/', routes);
 
 module.exports = app;

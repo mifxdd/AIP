@@ -1,0 +1,28 @@
+<section class="auth-layout">
+  <div class="auth-aside">
+    <p class="eyebrow"><span class="pulse-dot"></span> GPU LAB / АККАУНТ</p>
+    <h1>Ваша игровая<br><span>станция начинается здесь.</span></h1>
+    <p>Войдите или создайте аккаунт, чтобы открыть карточки видеокарт и сравнение моделей.</p>
+    <div class="auth-benefits">
+      <span>✳ Подробные характеристики GPU</span>
+      <span>✳ Сравнение моделей в каталоге</span>
+      <span>✳ Ваш профиль защищён паролем</span>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p>
+    <h2>Войти или создать аккаунт</h2>
+    <p class="form-intro">Если имя пользователя новое, аккаунт будет создан автоматически.</p>
+    <% if (error) { %>
+      <div class="form-alert" role="alert"><%= error %></div>
+    <% } %>
+    <form class="auth-form" action="/logreg" method="post">
+      <label for="username">Имя пользователя</label>
+      <input id="username" name="username" type="text" value="<%= username || '' %>" placeholder="Например, gpu_fan" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_А-Яа-яЁё-]+" required>
+      <label for="password">Пароль <span class="label-hint">не менее 8 символов</span></label>
+      <input id="password" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" minlength="8" required>
+      <button class="button button-primary button-wide" type="submit">Продолжить <span aria-hidden="true">↗</span></button>
+    </form>
+    <p class="auth-switch">Пароль хранится только в виде стойкого хеша.</p>
+  </div>
+</section>
